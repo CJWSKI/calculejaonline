@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de 13º salário proporcional | Calcule Já</title>
+<meta name="claude:search" content="Calculadora gratuita de 13º salário proporcional em português. A pessoa informa o salário bruto, os meses trabalhados no ano e a média de horas extras, e vê o valor bruto do 13º e das duas parcelas. Inclui uma tabela de 1 a 12 meses e explicação das regras.">
+<meta name="description" content="Calcule o 13º salário proporcional aos meses trabalhados. Veja o valor da 1ª e da 2ª parcela e a tabela de 1 a 12 meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html"><span>=</span>Calcule Já</a>
+<nav aria-label="Calculadoras"><a href="financiamento.html">Financiamento</a><a href="decimo-terceiro.html">13º salário</a><a href="ferias.html">Férias</a><a href="rendimento.html">Rendimento</a><a href="porcentagem.html">Porcentagem</a></nav>
+</div></header>
+
+<main>
+<section class="intro">
+<p class="crumb"><a href="index.html">Início</a> › 13º salário</p>
+<h1>Calculadora de 13º salário proporcional</h1>
+<p>Saiba quanto você vai receber de 13º, mesmo que não tenha trabalhado o ano inteiro ou tenha saído da empresa.</p>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+
+<section class="wrap">
+<div class="calc">
+<div class="fields">
+<label>Salário bruto (R$)<input id="sal" type="number" min="0" value="2500"></label>
+<label>Meses trabalhados no ano<input id="meses" type="number" min="0" max="12" value="12"></label>
+<label>Média mensal de horas extras e adicionais (R$)<input id="extra" type="number" min="0" value="0"></label>
+</div>
+<div class="res">
+<div><span>13º bruto</span><strong class="big" id="total"></strong></div>
+<div><span>1ª parcela (até 30/nov)</span><strong id="p1"></strong></div>
+<div><span>2ª parcela bruta (até 20/dez)</span><strong id="p2"></strong></div>
+</div>
+<p class="note">Valores brutos. O INSS e o Imposto de Renda são descontados na 2ª parcela, então o valor que cai na conta é menor.</p>
+</div>
+<div class="ad side">Espaço de anúncio (300×250)</div>
+</section>
+
+<section class="text">
+<h2>Como o 13º proporcional é calculado</h2>
+<p>O 13º é dividido em doze partes, uma para cada mês do ano. Você recebe uma parte, ou seja 1/12 do salário, por mês trabalhado. Um mês conta quando você trabalhou 15 dias ou mais nele.</p>
+<p>A conta é: (salário + média de extras) ÷ 12 × meses trabalhados.</p>
+<h2>Tabela de 13º por meses trabalhados</h2>
+<p>Valores brutos para o salário informado acima:</p>
+<div class="scroll"><table><thead><tr><th>Meses</th><th>13º bruto</th></tr></thead><tbody id="tab"></tbody></table></div>
+<h2>Quem tem direito</h2>
+<ul>
+<li>Todo trabalhador com carteira assinada, inclusive temporários e domésticos.</li>
+<li>Quem pede demissão ou é demitido sem justa causa recebe o 13º proporcional na rescisão.</li>
+<li>Na demissão por justa causa, o 13º proporcional não é pago.</li>
+</ul>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+</main>
+
+<footer><div class="bar">
+<span>© 2026 Calcule Já · Ferramentas gratuitas</span>
+<nav aria-label="Institucional"><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Política de Privacidade</a></nav>
+</div></footer>
+
+<script src="calc.js"></script>
+<script>
+{
+  watch(() => {
+    const base = num('sal') + num('extra');
+    const m = Math.min(12, Math.max(0, Math.round(num('meses'))));
+    const t = base / 12 * m;
+    put('total', brl(t)); put('p1', brl(t / 2)); put('p2', brl(t / 2));
+    document.getElementById('tab').innerHTML = Array.from({ length: 12 }, (_, k) =>
+      '<tr><td>' + (k + 1) + (k ? ' meses' : ' mês') + '</td><td>' + brl(base / 12 * (k + 1)) + '</td></tr>').join('');
+  });
+}
+</script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>

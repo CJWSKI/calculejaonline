@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de financiamento | Calcule Já</title>
+<meta name="claude:search" content="Simulador de financiamento gratuito em português, para carro, moto ou empréstimo. A pessoa informa o valor do bem, a entrada, os juros mensais e o prazo, e vê a parcela, o total pago e os juros pela tabela Price ou SAC. Inclui explicação das duas tabelas.">
+<meta name="description" content="Simule a parcela do financiamento de carro, moto ou empréstimo pela tabela Price ou SAC. Veja o total pago e quanto vai de juros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html"><span>=</span>Calcule Já</a>
+<nav aria-label="Calculadoras"><a href="financiamento.html">Financiamento</a><a href="decimo-terceiro.html">13º salário</a><a href="ferias.html">Férias</a><a href="rendimento.html">Rendimento</a><a href="porcentagem.html">Porcentagem</a></nav>
+</div></header>
+
+<main>
+<section class="intro">
+<p class="crumb"><a href="index.html">Início</a> › Financiamento</p>
+<h1>Simulador de financiamento</h1>
+<p>Descubra a parcela de um carro, moto ou empréstimo antes de assinar. Compare a tabela Price com a SAC e veja quanto vai só de juros.</p>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+
+<section class="wrap">
+<div class="calc">
+<div class="fields">
+<label>Valor do bem (R$)<input id="bem" type="number" min="0" value="50000"></label>
+<label>Entrada (R$)<input id="entrada" type="number" min="0" value="10000"></label>
+<label>Juros ao mês (%)<input id="taxa" type="number" min="0" step="0.01" value="1.8"></label>
+<label>Prazo (meses)<input id="prazo" type="number" min="1" value="48"></label>
+<label>Tabela<select id="tabela"><option value="price">Price (parcelas iguais)</option><option value="sac">SAC (parcelas que diminuem)</option></select></label>
+</div>
+<div class="res">
+<div><span id="lbl">Parcela mensal</span><strong class="big" id="parcela"></strong></div>
+<div><span>Valor financiado</span><strong id="fin"></strong></div>
+<div><span>Total pago</span><strong id="total"></strong></div>
+<div><span>Só de juros</span><strong class="neg" id="juros"></strong></div>
+</div>
+<p class="note" id="sacnote"></p>
+<p class="note">Valores aproximados, sem IOF, seguros e tarifas, que o banco costuma somar. Peça sempre o CET (Custo Efetivo Total) antes de fechar.</p>
+</div>
+<div class="ad side">Espaço de anúncio (300×250)</div>
+</section>
+
+<section class="text">
+<h2>Como funciona o cálculo</h2>
+<p>O simulador tira a entrada do valor do bem e calcula o financiamento sobre o que sobra. Os juros são cobrados todo mês sobre o saldo devedor, por isso o prazo pesa tanto: quanto mais meses, mais juros você paga no total, mesmo que a parcela fique menor.</p>
+<h2>Price ou SAC: qual escolher?</h2>
+<ul>
+<li><b>Price:</b> todas as parcelas têm o mesmo valor. É a mais comum em financiamento de veículos e empréstimos. No começo, a maior parte da parcela é juros.</li>
+<li><b>SAC:</b> a amortização é fixa, então a primeira parcela é a mais alta e as seguintes vão diminuindo. No total, você paga menos juros que na Price.</li>
+</ul>
+<p>Se a primeira parcela da SAC cabe no seu orçamento, ela costuma sair mais barata. Se você precisa de uma parcela fixa e menor no início, a Price é mais confortável.</p>
+<h2>Dicas para pagar menos juros</h2>
+<ul>
+<li>Dê a maior entrada que conseguir: cada real de entrada é um real a menos rendendo juros para o banco.</li>
+<li>Compare a taxa em pelo menos três bancos ou financeiras.</li>
+<li>Se sobrar dinheiro depois, adiantar parcelas reduz os juros, porque o saldo devedor cai.</li>
+</ul>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+</main>
+
+<footer><div class="bar">
+<span>© 2026 Calcule Já · Ferramentas gratuitas</span>
+<nav aria-label="Institucional"><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Política de Privacidade</a></nav>
+</div></footer>
+
+<script src="calc.js"></script>
+<script>
+{
+  watch(() => {
+    const v = Math.max(0, num('bem') - num('entrada'));
+    const i = num('taxa') / 100, n = Math.max(1, Math.round(num('prazo')));
+    const sac = document.getElementById('tabela').value === 'sac';
+    let total, first, last;
+    if (sac) {
+      const a = v / n;
+      first = a + v * i;
+      last = a + a * i;
+      total = v + i * a * n * (n + 1) / 2;
+    } else {
+      first = last = i > 0 ? v * i / (1 - Math.pow(1 + i, -n)) : v / n;
+      total = first * n;
+    }
+    put('lbl', sac ? '1ª parcela' : 'Parcela mensal');
+    put('parcela', brl(first));
+    put('fin', brl(v));
+    put('total', brl(total));
+    put('juros', brl(total - v));
+    put('sacnote', sac ? 'Na SAC as parcelas caem todo mês: a última fica em ' + brl(last) + '.' : '');
+  });
+}
+</script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>

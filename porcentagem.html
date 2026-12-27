@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de porcentagem | Calcule Já</title>
+<meta name="claude:search" content="Calculadora gratuita de porcentagem em português. Três cálculos: quanto é X% de um valor, quantos por cento um número é de outro, e o preço com desconto ou aumento. Inclui explicação de como fazer a conta de cabeça.">
+<meta name="description" content="Calcule quanto é X% de um valor, quantos por cento um número representa e o preço com desconto ou aumento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html"><span>=</span>Calcule Já</a>
+<nav aria-label="Calculadoras"><a href="financiamento.html">Financiamento</a><a href="decimo-terceiro.html">13º salário</a><a href="ferias.html">Férias</a><a href="rendimento.html">Rendimento</a><a href="porcentagem.html">Porcentagem</a></nav>
+</div></header>
+
+<main>
+<section class="intro">
+<p class="crumb"><a href="index.html">Início</a> › Porcentagem</p>
+<h1>Calculadora de porcentagem</h1>
+<p>Três contas que aparecem todo dia: quanto é X% de um valor, quantos por cento um número representa e o preço com desconto ou aumento.</p>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+
+<section class="wrap">
+<div class="calc">
+<h2>Quanto é X% de um valor?</h2>
+<div class="fields">
+<label>Porcentagem (%)<input id="a1" type="number" step="any" value="20"></label>
+<label>Valor<input id="b1" type="number" step="any" value="500"></label>
+</div>
+<div class="res"><div><span>Resultado</span><strong class="big" id="r1"></strong></div></div>
+
+<h2>Quantos por cento um número é de outro?</h2>
+<div class="fields">
+<label>Número<input id="a2" type="number" step="any" value="150"></label>
+<label>Do total de<input id="b2" type="number" step="any" value="600"></label>
+</div>
+<div class="res"><div><span>Resultado</span><strong class="big" id="r2"></strong></div></div>
+
+<h2>Preço com desconto ou aumento</h2>
+<div class="fields">
+<label>Preço (R$)<input id="a3" type="number" step="any" value="250"></label>
+<label>Porcentagem (%)<input id="b3" type="number" step="any" value="15"></label>
+<label>Tipo<select id="t3"><option value="-1">Desconto</option><option value="1">Aumento</option></select></label>
+</div>
+<div class="res">
+<div><span>Preço final</span><strong class="big" id="r3"></strong></div>
+<div><span>Diferença</span><strong id="d3"></strong></div>
+</div>
+</div>
+<div class="ad side">Espaço de anúncio (300×250)</div>
+</section>
+
+<section class="text">
+<h2>Como calcular porcentagem de cabeça</h2>
+<ul>
+<li><b>10%:</b> tire o último zero, ou ande uma casa com a vírgula. 10% de 380 é 38.</li>
+<li><b>5%:</b> é a metade de 10%. 5% de 380 é 19.</li>
+<li><b>20%, 30%...:</b> calcule 10% e multiplique. 30% de 380 é 3 × 38 = 114.</li>
+<li><b>Desconto:</b> o preço com 15% de desconto é o mesmo que 85% do preço.</li>
+</ul>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+</main>
+
+<footer><div class="bar">
+<span>© 2026 Calcule Já · Ferramentas gratuitas</span>
+<nav aria-label="Institucional"><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Política de Privacidade</a></nav>
+</div></footer>
+
+<script src="calc.js"></script>
+<script>
+{
+  const f = x => (isFinite(x) ? x : 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  watch(() => {
+    put('r1', f(num('a1') / 100 * num('b1')));
+    put('r2', num('b2') ? f(num('a2') / num('b2') * 100) + '%' : '—');
+    const p = num('a3'), d = p * num('b3') / 100 * Number(document.getElementById('t3').value);
+    put('r3', brl(p + d)); put('d3', brl(Math.abs(d)));
+  });
+}
+</script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>
