@@ -56,3 +56,14 @@ th{color:var(--muted);font-weight:600}
 footer{background:light-dark(#13201C,#07332A);color:#DDE5E1;border-top:3px solid var(--acc)}
 footer .bar{padding:28px 20px;font-size:14px}
 footer a{color:#DDE5E1}
+
+/* Profundidade leve */
+:root{--sh:light-dark(rgba(16,40,32,.08),rgba(0,0,0,.45));--sh2:light-dark(rgba(16,40,32,.14),rgba(0,0,0,.6))}
+header{box-shadow:0 1px 8px var(--sh);position:relative;z-index:1}
+.calc{box-shadow:0 1px 2px var(--sh),0 8px 24px var(--sh)}
+.card{box-shadow:0 1px 2px var(--sh),0 4px 14px var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px var(--sh),0 14px 30px var(--sh2)}
+.res{box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06)),0 2px 8px var(--sh)}
+.res .big{text-shadow:0 1px 0 light-dark(rgba(255,255,255,.8),rgba(0,0,0,.4))}
+input,select{box-shadow:inset 0 1px 2px var(--sh)}
+.logo svg{filter:drop-shadow(0 2px 3px var(--sh2))}
