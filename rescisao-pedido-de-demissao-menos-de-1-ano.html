@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescisão de pedido de demissão com menos de 1 ano | Calcule Já</title>
+<meta name="claude:search" content="Página em português sobre a rescisão de quem pede demissão antes de completar um ano de empresa. Explica os direitos, mostra um exemplo com salário de R$ 2.000 e traz uma calculadora de rescisão já preenchida para esse caso.">
+<meta name="description" content="Pediu demissão com menos de 1 ano? Veja seus direitos (saldo, 13º e férias proporcionais) e calcule o valor da rescisão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html" aria-label="Calcule Já, página inicial"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M17 23 H47"/><path d="M17 38 H30 L36 44 L48 31"/></svg><span>Calcule <b>Já</b></span></a>
+<nav aria-label="Calculadoras"><a href="rescisao.html">Rescisão</a><a href="salario-liquido.html">Salário líquido</a><a href="financiamento.html">Financiamento</a><a href="decimo-terceiro.html">13º salário</a><a href="ferias.html">Férias</a><a href="rendimento.html">Rendimento</a><a href="porcentagem.html">Porcentagem</a></nav>
+</div></header>
+
+<main>
+<section class="intro">
+<p class="crumb"><a href="index.html">Início</a> › <a href="rescisao.html">Rescisão</a> › Pedido com menos de 1 ano</p>
+<h1>Rescisão de quem pediu demissão com menos de 1 ano</h1>
+<p>Pediu demissão antes de completar um ano de empresa? Veja o que você recebe, o que perde e calcule o valor com os seus números.</p>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+
+<section class="wrap">
+<div class="calc">
+<div class="fields">
+<label>Tipo de saída<select id="tipo">
+<option value="sjc">Demissão sem justa causa</option>
+<option value="pedido" selected>Pedido de demissão</option>
+<option value="acordo">Acordo (demissão consensual)</option>
+<option value="jc">Demissão por justa causa</option>
+</select></label>
+<label>Salário bruto (R$)<input id="sal" type="number" min="0" value="2000"></label>
+<label>Dias trabalhados no mês da saída<input id="dias" type="number" min="0" max="31" value="10"></label>
+<label>Anos completos de empresa<input id="anos" type="number" min="0" value="0"></label>
+<label>Meses trabalhados no ano da saída<input id="m13" type="number" min="0" max="12" value="8"></label>
+<label>Meses desde o último aniversário de contrato<input id="mfer" type="number" min="0" max="11" value="8"></label>
+<label>Saldo do FGTS (R$)<input id="fgts" type="number" min="0" value="0"></label>
+<label id="lav">Aviso prévio<select id="aviso">
+<option value="ind">Indenizado (não trabalhado)</option>
+<option value="trab">Trabalhado</option>
+</select></label>
+</div>
+<label class="check"><input id="desc" type="checkbox"> Não vou cumprir o aviso de 30 dias</label>
+<label class="check"><input id="venc" type="checkbox"> Tenho férias vencidas (um período completo não tirado)</label>
+<div class="res">
+<div><span>Total bruto da rescisão</span><strong class="big" id="total"></strong></div>
+<div><span>FGTS para sacar (aprox.)</span><strong id="saque"></strong></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Verba</th><th>Valor</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="note" id="nota"></p>
+<p class="note">Valores brutos e aproximados. Sobre o saldo de salário e o 13º há desconto de INSS e IR. Convenções coletivas podem dar direitos a mais. Em caso de dúvida, procure o sindicato ou um advogado trabalhista.</p>
+</div>
+<div class="ad side">Espaço de anúncio (300×250)</div>
+</section>
+
+<section class="text">
+<h2>O que você recebe</h2>
+<p>Mesmo com menos de um ano de casa, quem pede demissão tem direito a:</p>
+<ul>
+<li><b>Saldo de salário:</b> os dias trabalhados no mês da saída.</li>
+<li><b>13º proporcional:</b> 1/12 do salário por mês trabalhado no ano.</li>
+<li><b>Férias proporcionais + 1/3:</b> sim, mesmo antes de completar 12 meses. O TST garante esse direito também a quem pede demissão (Súmula 261).</li>
+</ul>
+<h2>O que você não recebe</h2>
+<ul>
+<li>Multa de 40% do FGTS.</li>
+<li>Saque do FGTS: o saldo continua na conta e rende normalmente.</li>
+<li>Seguro-desemprego.</li>
+</ul>
+<h2>E o aviso prévio?</h2>
+<p>Quem pede demissão deve trabalhar 30 dias de aviso. Se não cumprir, a empresa pode descontar um salário da rescisão. Muitas empresas aceitam dispensar o aviso: vale conversar e pedir por escrito.</p>
+<h2>Exemplo</h2>
+<p>Salário de R$ 2.000, 8 meses trabalhados no ano e saída no dia 10 do mês, cumprindo o aviso:</p>
+<div class="scroll"><table><thead><tr><th>Verba</th><th>Valor</th></tr></thead><tbody><tr><td>Saldo de salário (10 dias)</td><td>R$ 666,67</td></tr><tr><td>13º proporcional (8/12)</td><td>R$ 1.333,33</td></tr><tr><td>Férias proporcionais + 1/3 (8/12)</td><td>R$ 1.777,78</td></tr></tbody></table></div>
+<p>Total bruto: <b>R$ 3.777,78</b>. Se o aviso não for cumprido e a empresa descontar, o valor cai para R$ 1.777,78.</p>
+<p class="note">Fontes: CLT (arts. 477, 484-A e 487), Lei 12.506/2011 e Lei 7.998/1990. Atualizado em dezembro de 2026. Valores aproximados: confira sempre o termo de rescisão.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2>Veja também</h2>
+<div class="grid">
+<a class="card" href="rescisao-sem-justa-causa-6-meses.html"><small>Rescisão</small><h3>Demissão sem justa causa com 6 meses</h3><b>Ver →</b></a>
+<a class="card" href="rescisao-por-acordo.html"><small>Rescisão</small><h3>Rescisão por acordo</h3><b>Ver →</b></a>
+<a class="card" href="aviso-previo-indenizado.html"><small>Rescisão</small><h3>Aviso prévio indenizado</h3><b>Ver →</b></a>
+<a class="card" href="rescisao.html"><small>Calculadora</small><h3>Calculadora de rescisão completa</h3><b>Ver →</b></a>
+</div>
+</section>
+
+<div class="ad">Espaço de anúncio (Google AdSense)</div>
+</main>
+
+<footer><div class="bar">
+<span>© 2026 Calcule Já · Ferramentas gratuitas</span>
+<nav aria-label="Institucional"><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Política de Privacidade</a></nav>
+</div></footer>
+
+<script src="calc.js"></script>
+<script src="rescisao.js"></script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>
