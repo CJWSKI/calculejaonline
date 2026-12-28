@@ -11,7 +11,7 @@ p{margin:0}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 .bar{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 21px "Space Grotesk",sans-serif}
-.logo span{width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--card);display:grid;place-items:center}
+.logo svg{flex:none}.logo circle{fill:var(--acc)}.logo path{fill:none;stroke:var(--card);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.logo b{color:var(--acc)}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:500}
 nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--acc)}
 
